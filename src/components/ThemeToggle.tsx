@@ -9,26 +9,25 @@ interface ThemeToggleProps {
 }
 
 export default function ThemeToggle({ theme, onToggle, variant = "default", className = "" }: ThemeToggleProps) {
-  let buttonStyle = "";
-  
-  if (variant === "header") {
-    buttonStyle = "bg-slate-850 hover:bg-slate-800 active:bg-slate-750 text-slate-300 hover:text-white border border-slate-700/30 shadow-sm";
-  } else {
-    buttonStyle = theme === "light"
-      ? "bg-white hover:bg-slate-50 text-slate-800 border-slate-200 shadow-sm"
-      : "bg-slate-900 hover:bg-slate-800 text-slate-200 border-slate-800 shadow-sm";
-  }
+  const btnClass = variant === "header" ? "w2k-toolbtn" : "w2k-btn";
 
   return (
     <button
+      type="button"
       onClick={onToggle}
-      className={`flex items-center justify-center p-2 rounded-lg transition-all duration-200 cursor-pointer ${buttonStyle} ${className}`}
-      title={theme === "light" ? "Switch to Dark Mode" : "Switch to Light Mode"}
+      className={`${btnClass} inline-flex items-center gap-1 px-2 py-1 whitespace-nowrap shrink-0 ${className}`}
+      title={theme === "light" ? "Switch to High-Contrast Dark Theme" : "Switch to Windows 2000 Classic Theme"}
     >
       {theme === "light" ? (
-        <Moon className="w-4 h-4 text-amber-500 transition-transform hover:scale-110" />
+        <>
+          <Moon className="w-3.5 h-3.5 text-[#0a246a]" />
+          <span className="hidden lg:inline">Dark</span>
+        </>
       ) : (
-        <Sun className="w-4 h-4 text-amber-400 animate-spin-slow transition-transform hover:scale-110" />
+        <>
+          <Sun className="w-3.5 h-3.5 text-[#ffff00]" />
+          <span className="hidden lg:inline">Classic</span>
+        </>
       )}
     </button>
   );
