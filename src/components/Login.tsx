@@ -1,6 +1,5 @@
 import React, { useState } from "react";
-import { motion } from "motion/react";
-import { Compass, AlertCircle, User, Lock, Eye, EyeOff, Loader2 } from "lucide-react";
+import { Compass, AlertTriangle, Loader2, KeyRound } from "lucide-react";
 
 interface LoginProps {
   theme: "light" | "dark";
@@ -24,13 +23,10 @@ export default function Login({ theme, onLoginSuccess }: LoginProps) {
     setLoading(true);
     setError(null);
 
-    // Simulate login verification
     setTimeout(() => {
-      // Read credentials from environmental variables configured via .env or settings
       const envUsername = (import.meta as any).env?.VITE_GIS_PORTAL_USERNAME;
       const envPassword = (import.meta as any).env?.VITE_GIS_PORTAL_PASSWORD;
 
-      // Determine final expected credentials with safe fallback to "admin" if not configured
       const isPlaceholderOrEmpty = (val: string | undefined) => {
         if (!val) return true;
         const clean = val.trim().toLowerCase();
@@ -44,124 +40,181 @@ export default function Login({ theme, onLoginSuccess }: LoginProps) {
         localStorage.setItem("gis_portal_token", "almorageoportal-authenticated-token");
         onLoginSuccess();
       } else {
-        setError("Invalid username or password.");
+        setError("The user name or password is incorrect. Default demo credentials are admin / admin.");
       }
       setLoading(false);
-    }, 800);
+    }, 600);
+  };
+
+  const handleClear = () => {
+    setUsername("");
+    setPassword("");
+    setError(null);
   };
 
   return (
-    <div className="absolute inset-0 z-[1000] bg-slate-950/25 flex items-center justify-center p-4">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95, y: 15 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 0.35, ease: "easeOut" }}
-        className={`w-full max-w-md border rounded-2xl p-8 shadow-2xl relative overflow-hidden backdrop-blur-md transition-all duration-300 ${
-          theme === "dark"
-            ? "bg-slate-900/75 border-slate-700/40 text-white"
-            : "bg-white/75 border-slate-200/80 text-slate-900"
-        }`}
+    <div className="fixed inset-0 z-[2000] bg-black/35 flex items-center justify-center p-4 select-none">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="w2k-login-title"
+        className="w2k-window w-full max-w-[430px] p-[2px]"
       >
-        {/* Decorative background blur circle */}
-        <div className="absolute -top-10 -right-10 w-32 h-32 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-pink-500/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="flex flex-col items-center mb-6 text-center select-none">
-          <div className="bg-indigo-500/10 border border-indigo-500/25 p-3 rounded-full mb-3 text-indigo-400">
-            <Compass className="w-8 h-8 animate-pulse" />
+        {/* Classic Windows 2000 Title Bar */}
+        <div className="w2k-titlebar h-[22px] px-1.5 flex items-center justify-between">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <KeyRound className="w-3.5 h-3.5 text-[#ffff99] shrink-0" />
+            <span id="w2k-login-title" className="truncate">
+              Log On to Almora Geoportal
+            </span>
           </div>
-          <h3 className={`text-xl font-bold tracking-tight ${theme === "dark" ? "text-white" : "text-slate-800"}`}>Almora Geoportal</h3>
-          <p className={`text-xs mt-1 max-w-xs ${theme === "dark" ? "text-slate-400" : "text-slate-500"}`}>
-            Authorized Access Only. Please sign in to explore interactive district maps & planners.
-          </p>
+          <div className="flex items-center gap-[2px] shrink-0">
+            <button
+              type="button"
+              onClick={handleClear}
+              className="w2k-winbtn text-[10px] font-bold"
+              title="Reset fields"
+              aria-label="Help"
+            >
+              ?
+            </button>
+          </div>
         </div>
 
-        <form onSubmit={handleLoginSubmit} className="space-y-4">
+        {/* Classic Windows 2000 Logon Banner */}
+        <div
+          className="relative h-[86px] px-4 py-2 flex items-center justify-between border-b-2 border-b-[#808080] overflow-hidden"
+          style={{
+            background:
+              theme === "dark"
+                ? "linear-gradient(135deg, #071947 0%, #1c4480 55%, #2b5b84 100%)"
+                : "linear-gradient(135deg, #0a246a 0%, #1f55a6 52%, #7da7d9 100%)",
+          }}
+        >
+          {/* Decorative horizontal grid lines matching Win2k logon banner */}
+          <div
+            className="absolute inset-x-0 bottom-0 h-[5px]"
+            style={{
+              background:
+                "linear-gradient(90deg, #ff3300 0%, #ffcc00 33%, #33cc33 66%, #3399ff 100%)",
+            }}
+          />
+          <div className="relative z-10 text-white">
+            <div className="text-[11px] font-normal opacity-90 tracking-wide">
+              District Planning &amp; Administration
+            </div>
+            <div className="text-[22px] font-bold leading-tight tracking-tight drop-shadow-[1px_1px_0_rgba(0,0,0,0.5)]">
+              Almora GIS <span className="font-normal text-[17px]">2000</span>
+            </div>
+            <div className="text-[10px] opacity-90">
+              Uttarakhand · District Code 064
+            </div>
+          </div>
+          <div className="relative z-10 w-[52px] h-[52px] bg-[#d4d0c8] border-2 border-t-white border-l-white border-r-[#404040] border-b-[#404040] flex items-center justify-center shrink-0">
+            <Compass className="w-8 h-8 text-[#0a246a]" />
+          </div>
+        </div>
+
+        {/* Form Body */}
+        <form onSubmit={handleLoginSubmit} className="p-4 space-y-3">
           {error && (
-            <div className="bg-rose-500/10 border border-rose-500/30 text-rose-500 p-3 rounded-lg flex items-start gap-2.5 text-xs">
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
+            <div className="w2k-tooltip p-2 flex items-start gap-2 text-[11px] leading-snug">
+              <AlertTriangle className="w-4 h-4 text-[#cc6600] shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
 
-          <div className="space-y-1.5">
-            <label htmlFor="login-username" className={`text-[11px] font-bold uppercase tracking-wider block ${theme === "dark" ? "text-slate-400" : "text-slate-500"}`}>
-              Username
+          <div className="flex items-center gap-3">
+            <label
+              htmlFor="login-username"
+              className="w-[88px] shrink-0 text-[11px] text-left cursor-pointer"
+            >
+              <u>U</u>ser name:
             </label>
-            <div className="relative">
-              <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-              <input
-                id="login-username"
-                type="text"
-                required
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                placeholder="Enter username"
-                className={`w-full h-10 border focus:ring-1 text-sm pl-10 pr-4 py-2.5 leading-normal rounded-lg transition outline-none ${
-                  theme === "dark"
-                    ? "bg-slate-950/50 border-slate-700/60 focus:border-indigo-500/80 focus:ring-indigo-500/80 text-white placeholder-slate-500"
-                    : "bg-white/50 border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 text-slate-900 placeholder-slate-400"
-                }`}
-              />
+            <input
+              id="login-username"
+              type="text"
+              required
+              autoFocus
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder="admin"
+              className="w2k-input flex-1 h-[22px] px-1.5"
+            />
+          </div>
+
+          <div className="flex items-center gap-3">
+            <label
+              htmlFor="login-password"
+              className="w-[88px] shrink-0 text-[11px] text-left cursor-pointer"
+            >
+              <u>P</u>assword:
+            </label>
+            <input
+              id="login-password"
+              type={showPassword ? "text" : "password"}
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="admin"
+              className="w2k-input flex-1 h-[22px] px-1.5"
+            />
+          </div>
+
+          <div className="flex items-center gap-3">
+            <span className="w-[88px] shrink-0 text-[11px]">Domain:</span>
+            <div className="w2k-sunken-gray flex-1 h-[22px] px-1.5 flex items-center text-[11px] opacity-85">
+              ALMORA_DIST_064 (Local GIS)
             </div>
           </div>
 
-          <div className="space-y-1.5">
-            <label htmlFor="login-password" className={`text-[11px] font-bold uppercase tracking-wider block ${theme === "dark" ? "text-slate-400" : "text-slate-500"}`}>
-              Password
-            </label>
-            <div className="relative">
-              <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+          <div className="flex items-center gap-3 pt-0.5">
+            <span className="w-[88px] shrink-0" />
+            <label className="inline-flex items-center gap-1.5 text-[11px] cursor-pointer">
               <input
-                id="login-password"
-                type={showPassword ? "text" : "password"}
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter password"
-                className={`w-full h-10 border focus:ring-1 text-sm pl-10 pr-10 py-2.5 leading-normal rounded-lg transition outline-none ${
-                  theme === "dark"
-                    ? "bg-slate-950/50 border-slate-700/60 focus:border-indigo-500/80 focus:ring-indigo-500/80 text-white placeholder-slate-500"
-                    : "bg-white/50 border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 text-slate-900 placeholder-slate-400"
-                }`}
+                type="checkbox"
+                checked={showPassword}
+                onChange={(e) => setShowPassword(e.target.checked)}
+                className="w-[13px] h-[13px] accent-[#0a246a]"
               />
+              <span>Show password</span>
+            </label>
+          </div>
+
+          <div className="w2k-divider-h my-2" />
+
+          {/* Dialog Buttons */}
+          <div className="flex items-center justify-between pt-1">
+            <span className="text-[10px] opacity-75">
+              Authorized access only
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="submit"
+                disabled={loading}
+                className="w2k-btn w2k-btn-default min-w-[75px] h-[23px] px-3 inline-flex items-center justify-center gap-1"
+              >
+                {loading ? (
+                  <>
+                    <Loader2 className="w-3 h-3 animate-spin" />
+                    <span>Checking...</span>
+                  </>
+                ) : (
+                  <span>OK</span>
+                )}
+              </button>
               <button
                 type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-indigo-400 transition cursor-pointer"
+                onClick={handleClear}
+                disabled={loading}
+                className="w2k-btn min-w-[75px] h-[23px] px-3"
               >
-                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                Clear
               </button>
             </div>
           </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 disabled:bg-indigo-800/40 text-white font-extrabold py-2.5 px-4 rounded-lg text-sm shadow-lg shadow-indigo-500/15 transition flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed mt-2"
-          >
-            {loading ? (
-              <>
-                <Loader2 className="w-4 h-4 animate-spin" />
-                <span>Verifying Credentials...</span>
-              </>
-            ) : (
-              <span>Explore Geoportal</span>
-            )}
-          </button>
         </form>
-
-        {/* Almora Geoportal Footer */}
-        <div className={`mt-6 pt-4 border-t text-center ${
-          theme === "dark" ? "border-slate-800/60" : "border-slate-200/80"
-        }`}>
-          <span className={`text-[9px] font-bold tracking-[0.2em] uppercase ${
-            theme === "dark" ? "text-slate-500" : "text-slate-400"
-          }`}>
-            ALMORA • GEOPORTAL
-          </span>
-        </div>
-      </motion.div>
+      </div>
     </div>
   );
 }

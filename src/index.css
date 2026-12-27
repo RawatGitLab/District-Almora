@@ -1,1 +1,515 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================================
+   Windows 2000 Classic Design System
+   Sharp 0px corners, 3D raised/sunken bevels, Tahoma chrome
+   ========================================================= */
+
+:root {
+  --w2k-desktop: #3a6ea5;
+  --w2k-face: #d4d0c8;
+  --w2k-face-light: #e4e1da;
+  --w2k-face-hover: #dfdcd4;
+  --w2k-window-bg: #ffffff;
+  --w2k-text: #000000;
+  --w2k-text-muted: #404040;
+  --w2k-highlight: #ffffff;
+  --w2k-highlight-soft: #dfdfdf;
+  --w2k-shadow: #808080;
+  --w2k-shadow-dark: #404040;
+  --w2k-title-from: #0a246a;
+  --w2k-title-to: #a6caf0;
+  --w2k-title-text: #ffffff;
+  --w2k-title-inactive-from: #808080;
+  --w2k-title-inactive-to: #c0c0c0;
+  --w2k-sel-bg: #0a246a;
+  --w2k-sel-text: #ffffff;
+  --w2k-tooltip-bg: #ffffe1;
+  --w2k-tooltip-text: #000000;
+  --w2k-grid-line: #d4d0c8;
+  --w2k-link: #0000cc;
+  --w2k-start-stripe-from: #0a246a;
+  --w2k-start-stripe-to: #1b4b9c;
+  --w2k-accent-warn: #800000;
+  --w2k-accent-ok: #006400;
+}
+
+.dark {
+  --w2k-desktop: #1b2838;
+  --w2k-face: #2c2f36;
+  --w2k-face-light: #353942;
+  --w2k-face-hover: #3b3f4a;
+  --w2k-window-bg: #17191d;
+  --w2k-text: #f0f0f0;
+  --w2k-text-muted: #b8bcc4;
+  --w2k-highlight: #565c6b;
+  --w2k-highlight-soft: #434855;
+  --w2k-shadow: #17181c;
+  --w2k-shadow-dark: #0a0b0d;
+  --w2k-title-from: #091d52;
+  --w2k-title-to: #2d5d8c;
+  --w2k-title-text: #ffffff;
+  --w2k-title-inactive-from: #3c3f47;
+  --w2k-title-inactive-to: #565a64;
+  --w2k-sel-bg: #1d4e9e;
+  --w2k-sel-text: #ffffff;
+  --w2k-tooltip-bg: #2f2e1e;
+  --w2k-tooltip-text: #f7f3c8;
+  --w2k-grid-line: #343842;
+  --w2k-link: #7cb4ff;
+  --w2k-start-stripe-from: #091d52;
+  --w2k-start-stripe-to: #1c4480;
+  --w2k-accent-warn: #ff7b7b;
+  --w2k-accent-ok: #6ee76e;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: "Tahoma", "MS Sans Serif", "Segoe UI", Arial, sans-serif;
+    font-size: 11px;
+    line-height: 1.35;
+    color: var(--w2k-text);
+    background-color: var(--w2k-desktop);
+    -webkit-font-smoothing: auto;
+  }
+
+  * {
+    border-radius: 0 !important;
+    box-sizing: border-box;
+  }
+}
+
+/* Desktop background */
+.w2k-desktop {
+  background-color: var(--w2k-desktop);
+  color: var(--w2k-text);
+}
+
+/* Primary raised window frame (2px classic outer + inner bevel) */
+.w2k-window {
+  background-color: var(--w2k-face);
+  color: var(--w2k-text);
+  border-top: 2px solid var(--w2k-highlight);
+  border-left: 2px solid var(--w2k-highlight);
+  border-right: 2px solid var(--w2k-shadow-dark);
+  border-bottom: 2px solid var(--w2k-shadow-dark);
+  box-shadow:
+    inset 1px 1px 0 var(--w2k-highlight-soft),
+    inset -1px -1px 0 var(--w2k-shadow),
+    2px 2px 0 rgba(0, 0, 0, 0.28);
+}
+
+/* Subtle raised 1px surface (toolbars, headers, panes) */
+.w2k-panel {
+  background-color: var(--w2k-face);
+  color: var(--w2k-text);
+  border-top: 1px solid var(--w2k-highlight);
+  border-left: 1px solid var(--w2k-highlight);
+  border-right: 1px solid var(--w2k-shadow);
+  border-bottom: 1px solid var(--w2k-shadow);
+}
+
+/* Sunken white content well (tables, trees, text inputs) */
+.w2k-sunken {
+  background-color: var(--w2k-window-bg);
+  color: var(--w2k-text);
+  border-top: 1px solid var(--w2k-shadow);
+  border-left: 1px solid var(--w2k-shadow);
+  border-right: 1px solid var(--w2k-highlight);
+  border-bottom: 1px solid var(--w2k-highlight);
+  box-shadow:
+    inset 1px 1px 0 var(--w2k-shadow-dark),
+    inset -1px -1px 0 var(--w2k-highlight-soft);
+}
+
+/* Sunken gray status bar cell */
+.w2k-sunken-gray {
+  background-color: var(--w2k-face);
+  color: var(--w2k-text);
+  border-top: 1px solid var(--w2k-shadow);
+  border-left: 1px solid var(--w2k-shadow);
+  border-right: 1px solid var(--w2k-highlight);
+  border-bottom: 1px solid var(--w2k-highlight);
+}
+
+/* Classic Win2k horizontal / vertical etched dividers */
+.w2k-divider-h {
+  height: 2px;
+  border-top: 1px solid var(--w2k-shadow);
+  border-bottom: 1px solid var(--w2k-highlight);
+}
+
+.w2k-divider-v {
+  width: 2px;
+  border-left: 1px solid var(--w2k-shadow);
+  border-right: 1px solid var(--w2k-highlight);
+}
+
+/* Title bars */
+.w2k-titlebar {
+  background: linear-gradient(90deg, var(--w2k-title-from) 0%, var(--w2k-title-to) 100%);
+  color: var(--w2k-title-text);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.01em;
+}
+
+.w2k-titlebar-inactive {
+  background: linear-gradient(90deg, var(--w2k-title-inactive-from) 0%, var(--w2k-title-inactive-to) 100%);
+  color: #e4e1da;
+  font-weight: 700;
+  font-size: 11px;
+}
+
+/* Classic 3D push button */
+.w2k-btn {
+  background-color: var(--w2k-face);
+  color: var(--w2k-text);
+  border-top: 1px solid var(--w2k-highlight);
+  border-left: 1px solid var(--w2k-highlight);
+  border-right: 1px solid var(--w2k-shadow-dark);
+  border-bottom: 1px solid var(--w2k-shadow-dark);
+  box-shadow: inset -1px -1px 0 var(--w2k-shadow);
+  cursor: pointer;
+  user-select: none;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.w2k-btn:hover:not(:disabled) {
+  background-color: var(--w2k-face-hover);
+}
+
+.w2k-btn:active:not(:disabled),
+.w2k-btn-pressed {
+  background-color: var(--w2k-face-light);
+  border-top: 1px solid var(--w2k-shadow-dark);
+  border-left: 1px solid var(--w2k-shadow-dark);
+  border-right: 1px solid var(--w2k-highlight);
+  border-bottom: 1px solid var(--w2k-highlight);
+  box-shadow: inset 1px 1px 0 var(--w2k-shadow);
+}
+
+.w2k-btn:focus-visible {
+  outline: 1px dotted var(--w2k-text);
+  outline-offset: -4px;
+}
+
+.w2k-btn:disabled {
+  color: var(--w2k-shadow);
+  text-shadow: 1px 1px 0 var(--w2k-highlight);
+  cursor: default;
+}
+
+/* Default dialog button (black outer frame like Win2k OK button) */
+.w2k-btn-default {
+  outline: 1px solid #000000;
+  outline-offset: 0px;
+}
+
+/* Flat toolbar button (raises on hover, sinks on active) */
+.w2k-toolbtn {
+  background-color: transparent;
+  color: var(--w2k-text);
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  font-size: 11px;
+}
+
+.w2k-toolbtn:hover:not(:disabled) {
+  background-color: var(--w2k-face-hover);
+  border-top: 1px solid var(--w2k-highlight);
+  border-left: 1px solid var(--w2k-highlight);
+  border-right: 1px solid var(--w2k-shadow);
+  border-bottom: 1px solid var(--w2k-shadow);
+}
+
+.w2k-toolbtn:active:not(:disabled),
+.w2k-toolbtn-active {
+  background-color: var(--w2k-face-light);
+  border-top: 1px solid var(--w2k-shadow);
+  border-left: 1px solid var(--w2k-shadow);
+  border-right: 1px solid var(--w2k-highlight);
+  border-bottom: 1px solid var(--w2k-highlight);
+}
+
+.w2k-toolbtn:disabled {
+  color: var(--w2k-shadow);
+  cursor: default;
+}
+
+/* Classic 16x14 window control button */
+.w2k-winbtn {
+  width: 16px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--w2k-face);
+  color: var(--w2k-text);
+  border-top: 1px solid var(--w2k-highlight);
+  border-left: 1px solid var(--w2k-highlight);
+  border-right: 1px solid var(--w2k-shadow-dark);
+  border-bottom: 1px solid var(--w2k-shadow-dark);
+  box-shadow: inset -1px -1px 0 var(--w2k-shadow);
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+
+.w2k-winbtn:active {
+  border-top: 1px solid var(--w2k-shadow-dark);
+  border-left: 1px solid var(--w2k-shadow-dark);
+  border-right: 1px solid var(--w2k-highlight);
+  border-bottom: 1px solid var(--w2k-highlight);
+  box-shadow: inset 1px 1px 0 var(--w2k-shadow);
+}
+
+/* Classic dropdown menu */
+.w2k-menu {
+  background-color: var(--w2k-face);
+  color: var(--w2k-text);
+  border-top: 1px solid var(--w2k-highlight);
+  border-left: 1px solid var(--w2k-highlight);
+  border-right: 1px solid var(--w2k-shadow-dark);
+  border-bottom: 1px solid var(--w2k-shadow-dark);
+  box-shadow:
+    inset 1px 1px 0 var(--w2k-highlight-soft),
+    inset -1px -1px 0 var(--w2k-shadow),
+    2px 2px 2px rgba(0, 0, 0, 0.3);
+}
+
+.w2k-menu-item {
+  width: 100%;
+  text-align: left;
+  padding: 4px 14px;
+  font-size: 11px;
+  background: transparent;
+  color: var(--w2k-text);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.w2k-menu-item:hover:not(:disabled) {
+  background-color: var(--w2k-sel-bg);
+  color: var(--w2k-sel-text);
+}
+
+.w2k-menu-item:disabled {
+  color: var(--w2k-shadow);
+  cursor: default;
+}
+
+/* Classic cream yellow tooltip */
+.w2k-tooltip {
+  background-color: var(--w2k-tooltip-bg);
+  color: var(--w2k-tooltip-text);
+  border: 1px solid #000000;
+  box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
+  font-size: 11px;
+}
+
+/* Classic Start Menu vertical branding strip */
+.w2k-start-stripe {
+  background: linear-gradient(0deg, var(--w2k-start-stripe-from) 0%, var(--w2k-start-stripe-to) 100%);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  color: #ffffff;
+  font-family: "Tahoma", Arial, sans-serif;
+  letter-spacing: 0.03em;
+}
+
+/* Classic taskbar */
+.w2k-taskbar {
+  background-color: var(--w2k-face);
+  border-top: 1px solid var(--w2k-highlight);
+  box-shadow: inset 0 1px 0 var(--w2k-highlight-soft);
+}
+
+/* Classic selection */
+.w2k-selected {
+  background-color: var(--w2k-sel-bg) !important;
+  color: var(--w2k-sel-text) !important;
+}
+
+/* Tabular numeric alignment for tables and coordinate bars */
+.w2k-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Classic square Windows 2000 input */
+.w2k-input {
+  background-color: var(--w2k-window-bg);
+  color: var(--w2k-text);
+  border-top: 1px solid var(--w2k-shadow);
+  border-left: 1px solid var(--w2k-shadow);
+  border-right: 1px solid var(--w2k-highlight);
+  border-bottom: 1px solid var(--w2k-highlight);
+  box-shadow:
+    inset 1px 1px 0 var(--w2k-shadow-dark),
+    inset -1px -1px 0 var(--w2k-highlight-soft);
+  font-family: "Tahoma", Arial, sans-serif;
+  font-size: 11px;
+  outline: none;
+}
+
+/* Win2k tree plus/minus box */
+.w2k-tree-box {
+  width: 11px;
+  height: 11px;
+  border: 1px solid #808080;
+  background-color: var(--w2k-window-bg);
+  color: var(--w2k-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* Classic Win2k range slider */
+.w2k-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.w2k-range::-webkit-slider-runnable-track {
+  height: 4px;
+  background: var(--w2k-window-bg);
+  border-top: 1px solid var(--w2k-shadow);
+  border-left: 1px solid var(--w2k-shadow);
+  border-right: 1px solid var(--w2k-highlight);
+  border-bottom: 1px solid var(--w2k-highlight);
+}
+
+.w2k-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 16px;
+  margin-top: -7px;
+  background: var(--w2k-face);
+  border-top: 1px solid var(--w2k-highlight);
+  border-left: 1px solid var(--w2k-highlight);
+  border-right: 1px solid var(--w2k-shadow-dark);
+  border-bottom: 1px solid var(--w2k-shadow-dark);
+  box-shadow: inset -1px -1px 0 var(--w2k-shadow);
+}
+
+/* Classic Windows 2000 scrollbars */
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+::-webkit-scrollbar-track {
+  background: repeating-conic-gradient(var(--w2k-face) 0% 25%, var(--w2k-highlight) 0% 50%) 50% / 2px 2px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--w2k-face);
+  border-top: 1px solid var(--w2k-highlight);
+  border-left: 1px solid var(--w2k-highlight);
+  border-right: 1px solid var(--w2k-shadow-dark);
+  border-bottom: 1px solid var(--w2k-shadow-dark);
+  box-shadow: inset -1px -1px 0 var(--w2k-shadow);
+}
+
+::-webkit-scrollbar-corner {
+  background-color: var(--w2k-face);
+}
+
+/* Classic Leaflet overrides for Windows 2000 look */
+.leaflet-container {
+  font-family: "Tahoma", "MS Sans Serif", Arial, sans-serif !important;
+  font-size: 11px !important;
+  background-color: #d4d0c8;
+}
+
+.leaflet-bar {
+  border: none !important;
+  box-shadow: none !important;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  background-color: var(--w2k-face) !important;
+  color: var(--w2k-text) !important;
+  width: 24px !important;
+  height: 24px !important;
+  line-height: 22px !important;
+  border-top: 1px solid var(--w2k-highlight) !important;
+  border-left: 1px solid var(--w2k-highlight) !important;
+  border-right: 1px solid var(--w2k-shadow-dark) !important;
+  border-bottom: 1px solid var(--w2k-shadow-dark) !important;
+  box-shadow: inset -1px -1px 0 var(--w2k-shadow) !important;
+  font-family: "Tahoma", Arial, sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+}
+
+.leaflet-bar a:active {
+  border-top: 1px solid var(--w2k-shadow-dark) !important;
+  border-left: 1px solid var(--w2k-shadow-dark) !important;
+  border-right: 1px solid var(--w2k-highlight) !important;
+  border-bottom: 1px solid var(--w2k-highlight) !important;
+  box-shadow: inset 1px 1px 0 var(--w2k-shadow) !important;
+}
+
+.leaflet-tooltip {
+  background-color: var(--w2k-tooltip-bg) !important;
+  color: var(--w2k-tooltip-text) !important;
+  border: 1px solid #000000 !important;
+  box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35) !important;
+  padding: 2px 6px !important;
+  font-family: "Tahoma", Arial, sans-serif !important;
+  font-size: 11px !important;
+}
+
+.leaflet-tooltip::before {
+  display: none !important;
+}
+
+.leaflet-control-scale-line {
+  background: var(--w2k-face) !important;
+  color: var(--w2k-text) !important;
+  border: 1px solid #000000 !important;
+  border-top: none !important;
+  font-family: "Tahoma", Arial, sans-serif !important;
+  font-size: 10px !important;
+  line-height: 1.2 !important;
+}
+
+.leaflet-control-attribution {
+  background-color: var(--w2k-face) !important;
+  color: var(--w2k-text-muted) !important;
+  border-top: 1px solid var(--w2k-shadow) !important;
+  border-left: 1px solid var(--w2k-shadow) !important;
+  font-size: 9px !important;
+  padding: 1px 4px !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--w2k-link) !important;
+}
